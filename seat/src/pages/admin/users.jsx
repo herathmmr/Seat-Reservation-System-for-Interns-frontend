@@ -6,22 +6,20 @@ export default function AdminUsers() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (loading) {
-      const token = localStorage.getItem("token");
-      axios
-        .get("http://localhost:3004/api/users/allusers", {
-          headers: { Authorization: `Bearer ${token}` },
-        })
-        .then((res) => {
-          setUsers(res.data);
-          setLoading(false);
-        })
-        .catch((error) => {
-          console.error(error);
-          setLoading(false);
-        });
-    }
-  }, [loading]);
+    const token = localStorage.getItem("token");
+    axios
+      .get("http://localhost:3004/api/users/allusers", {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      .then((res) => {
+        setUsers(res.data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error(error);
+        setLoading(false);
+      });
+  }, []);
 
   if (loading) {
     return <p className="text-center text-lg mt-6">Loading users...</p>;

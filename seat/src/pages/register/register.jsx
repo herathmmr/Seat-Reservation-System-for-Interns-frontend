@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import toast from "react-hot-toast";
+import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 
@@ -38,7 +38,7 @@ export default function Register() {
 
   return (
     <div
-      className="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 "
+      className="flex items-center justify-center min-h-screen bg-gradient-to-r  from-[#00B4EB] via-[#0a67b8] to-[#24d517] px-4 "
       
     >
       <div className="rounded-2xl shadow-2xl w-full max-w-lg p-8 backdrop-blur-2xl ">
@@ -58,6 +58,7 @@ export default function Register() {
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none placeholder-gray-500 text-white"
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
+              required
             />
           </div>
 
@@ -72,6 +73,7 @@ export default function Register() {
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none placeholder-gray-500 text-white"
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
+              required
             />
           </div>
 
@@ -86,6 +88,7 @@ export default function Register() {
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none placeholder-gray-500 text-white"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              required
             />
           </div>
 
@@ -100,6 +103,8 @@ export default function Register() {
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none placeholder-gray-500 text-white"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              required
+              minLength="6"
             />
           </div>
 
@@ -114,6 +119,7 @@ export default function Register() {
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none placeholder-gray-500 text-white"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
+              required
             />
           </div>
 
@@ -123,11 +129,12 @@ export default function Register() {
               Phone
             </label>
             <input
-              type="text"
+              type="tel"
               placeholder="Enter your phone number"
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none placeholder-gray-500 text-white"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
+              required
             />
           </div>
 
