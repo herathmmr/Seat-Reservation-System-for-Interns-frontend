@@ -279,7 +279,7 @@ const SeatSelection = () => {
         </div>
       </div>
 
-      {/* Screen/Stage indicator */}
+     
       <div className="text-center mb-8">
         <div className="inline-block bg-gray-800 text-white px-8 py-2 rounded-full">
           SCREEN / STAGE
